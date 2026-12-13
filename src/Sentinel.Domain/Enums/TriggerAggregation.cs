@@ -4,7 +4,12 @@ using System.Text;
 
 namespace Sentinel.Domain.Enums
 {
-    internal class TriggerAggregation
+    public enum TriggerAggregation
     {
+        Last = 1,
+        Average = 2,
+        Minimum = 3,
+        Maximum = 4
     }
+
 }

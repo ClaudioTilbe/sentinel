@@ -1,10 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace Sentinel.Domain.Entities;
 
-namespace Sentinel.Domain.Entities
+public class HostGroupMember
 {
-    internal class HostGroupMember
-    {
-    }
+    public long HostId { get; set; }
+
+    public long HostGroupId { get; set; }
 }

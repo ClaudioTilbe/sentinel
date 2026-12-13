@@ -1,10 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace Sentinel.Domain.Entities;
 
-namespace Sentinel.Domain.Entities
+public class TriggerItem
 {
-    internal class TriggerItem
-    {
-    }
+    public long TriggerId { get; set; }
+
+    public long ItemId { get; set; }
 }

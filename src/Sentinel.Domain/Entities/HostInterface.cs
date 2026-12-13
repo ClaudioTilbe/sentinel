@@ -1,10 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Sentinel.Domain.Enums;
 
-namespace Sentinel.Domain.Entities
+namespace Sentinel.Domain.Entities;
+
+public class HostInterface
 {
-    internal class HostInterface
-    {
-    }
+    public long Id { get; set; }
+
+    public long HostId { get; set; }
+
+    public required string Address { get; set; }
+
+    public int? Port { get; set; }
+
+    public InterfaceType InterfaceType { get; set; }
+
+    public bool IsPrimary { get; set; }
 }

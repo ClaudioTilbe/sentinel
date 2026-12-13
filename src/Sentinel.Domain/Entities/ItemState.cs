@@ -1,10 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Sentinel.Domain.Enums;
 
-namespace Sentinel.Domain.Entities
+namespace Sentinel.Domain.Entities;
+
+public class ItemState
 {
-    internal class ItemState
-    {
-    }
+    public long ItemId { get; set; }
+
+    public double? LastValue { get; set; }
+
+    public DateTime? LastCheckAtUtc { get; set; }
+
+    public DateTime? LastSuccessAtUtc { get; set; }
+
+    public ItemStatus Status { get; set; } = ItemStatus.Unknown;
+
+    public int ConsecutiveFailures { get; set; }
+
+    public string? LastError { get; set; }
 }

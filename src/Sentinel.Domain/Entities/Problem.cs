@@ -1,10 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Sentinel.Domain.Enums;
 
-namespace Sentinel.Domain.Entities
+namespace Sentinel.Domain.Entities;
+
+public class Problem
 {
-    internal class Problem
-    {
-    }
+    public long Id { get; set; }
+
+    public long TriggerId { get; set; }
+
+    public long OpeningEventId { get; set; }
+
+    public long? RecoveryEventId { get; set; }
+
+    public DateTime StartedAtUtc { get; set; }
+
+    public DateTime? ResolvedAtUtc { get; set; }
+
+    public TriggerSeverity Severity { get; set; }
+
+    public bool IsAcknowledged { get; set; }
+
+    public bool IsResolved => ResolvedAtUtc.HasValue;
 }

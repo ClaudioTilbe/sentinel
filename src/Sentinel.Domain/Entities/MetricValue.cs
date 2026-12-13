@@ -1,10 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace Sentinel.Domain.Entities;
 
-namespace Sentinel.Domain.Entities
+public class MetricValue
 {
-    internal class MetricValue
-    {
-    }
+    public long Id { get; set; }
+
+    public long ItemId { get; set; }
+
+    public DateTime TimestampUtc { get; set; }
+
+    public double Value { get; set; }
 }

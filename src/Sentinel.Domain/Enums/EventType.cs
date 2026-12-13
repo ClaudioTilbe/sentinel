@@ -4,7 +4,11 @@ using System.Text;
 
 namespace Sentinel.Domain.Enums
 {
-    internal class EventType
+    public enum EventType
     {
+        Problem = 1,
+
+        Recovery = 2
     }
+
 }

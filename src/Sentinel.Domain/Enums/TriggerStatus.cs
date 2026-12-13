@@ -4,7 +4,11 @@ using System.Text;
 
 namespace Sentinel.Domain.Enums
 {
-    internal class TriggerStatus
+    public enum TriggerStatus
     {
+        Unknown = 0,
+        Ok = 1,
+        Problem = 2
     }
+
 }

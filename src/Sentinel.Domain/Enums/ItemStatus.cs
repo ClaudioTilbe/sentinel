@@ -4,7 +4,12 @@ using System.Text;
 
 namespace Sentinel.Domain.Enums
 {
-    internal class ItemStatus
+    public enum ItemStatus
     {
+        Unknown = 0,
+        Operational = 1,
+        Unreachable = 2,
+        Unsupported = 3
     }
+
 }
