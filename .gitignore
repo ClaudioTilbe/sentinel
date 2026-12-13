@@ -1,0 +1,117 @@
+# ==========================================
+# Sentinel - Git Ignore
+# ==========================================
+
+# Visual Studio
+.vs/
+*.vsidx
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.sln.ide
+
+# Visual Studio Code
+.vscode/
+.history/
+
+# .NET build outputs
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rtifacts/
+[Ll]og/
+[Ll]ogs/
+*.log
+
+# .NET publish outputs
+publish/
+PublishOutput/
+*.pubxml.user
+*.publishsettings
+
+# NuGet
+*.nupkg
+*.snupkg
+[Pp]ackages/
+*.nuget.props
+*.nuget.targets
+
+# Testing and coverage
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+coverage.cobertura.xml
+BenchmarkDotNet.Artifacts/
+
+# Angular / Node.js
+node_modules/
+.angular/
+.angular-cache/
+dist/
+out-tsc/
+.npm/
+.eslintcache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# SQL Server / SSDT
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.trn
+*.dacpac
+*.bacpac
+*.dbmdl
+*.jfm
+*.sqlproj.user
+*.sqlproj.bak
+*.publish.xml
+*.dbschema
+*.dbproj.user
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.template
+secrets.json
+appsettings.Local.json
+appsettings.*.Local.json
+*.pfx
+*.p12
+*.key
+*.pem
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*.cache
+*.bak
+*~
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# JetBrains Rider
+.idea/
+*.DotSettings.user

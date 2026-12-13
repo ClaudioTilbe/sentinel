@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Sentinel.Agent/Sentinel.Agent.csproj" />
+    <Project Path="src/Sentinel.Api/Sentinel.Api.csproj" />
+    <Project Path="src/Sentinel.Application/Sentinel.Application.csproj" />
+    <Project Path="src/Sentinel.Contracts/Sentinel.Contracts.csproj" />
+    <Project Path="src/Sentinel.Domain/Sentinel.Domain.csproj" />
+    <Project Path="src/Sentinel.Engine/Sentinel.Engine.csproj" />
+    <Project Path="src/Sentinel.Infrastructure/Sentinel.Infrastructure.csproj" />
+    <Project Path="src/Sentinel.Server/Sentinel.Server.csproj" />
+  </Folder>
+  <Folder Name="/database/">
+    <Project Path="database/Sentinel.Database/Sentinel.Database.sqlproj">
+      <Build />
+      <Deploy />
+    </Project>
+  </Folder>
+</Solution>
