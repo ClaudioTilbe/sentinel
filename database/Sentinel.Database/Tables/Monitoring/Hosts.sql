@@ -1,0 +1,4 @@
+﻿CREATE TABLE [dbo].[Hosts]
+(
+	[Id] INT NOT NULL PRIMARY KEY
+)

@@ -1,0 +1,4 @@
+﻿CREATE TABLE [dbo].[Problems]
+(
+	[Id] INT NOT NULL PRIMARY KEY
+)

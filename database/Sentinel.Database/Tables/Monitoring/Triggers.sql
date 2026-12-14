@@ -1,0 +1,4 @@
+﻿CREATE TABLE [dbo].[Triggers]
+(
+	[Id] INT NOT NULL PRIMARY KEY
+)

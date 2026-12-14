@@ -1,0 +1,4 @@
+﻿CREATE TABLE [dbo].[ItemStates]
+(
+	[Id] INT NOT NULL PRIMARY KEY
+)
