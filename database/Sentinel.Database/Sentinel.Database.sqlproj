@@ -111,5 +111,16 @@
     <Build Include="Schemas\security.sql" />
     <Build Include="Schemas\distributed.sql" />
     <Build Include="Schemas\topology.sql" />
+    <Build Include="Tables\Security\Users.sql" />
+    <Build Include="Tables\Security\Roles.sql" />
+    <Build Include="Tables\Security\Permissions.sql" />
+    <Build Include="Tables\Security\UserRoles.sql" />
+    <Build Include="Tables\Security\Credentials.sql" />
+    <Build Include="Tables\Security\RolePermissions.sql" />
+    <Build Include="Tables\Templates\Templates.sql" />
+    <Build Include="Tables\Templates\TemplateItems.sql" />
+    <Build Include="Tables\Templates\TemplateTriggers.sql" />
+    <Build Include="Tables\Templates\TemplateTriggerItems.sql" />
+    <Build Include="Tables\Templates\HostTemplates.sql" />
   </ItemGroup>
 </Project>
