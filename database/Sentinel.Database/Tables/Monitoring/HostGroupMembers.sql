@@ -4,11 +4,7 @@
     [HostGroupId] BIGINT NOT NULL,
 
     CONSTRAINT [PK_HostGroupMembers]
-        PRIMARY KEY CLUSTERED
-        (
-            [HostId],
-            [HostGroupId]
-        ),
+        PRIMARY KEY CLUSTERED ([HostId], [HostGroupId]),
 
     CONSTRAINT [FK_HostGroupMembers_Hosts]
         FOREIGN KEY ([HostId])
@@ -20,10 +16,6 @@
 );
 GO
 
-CREATE NONCLUSTERED INDEX
-    [IX_HostGroupMembers_HostGroupId]
-ON [monitoring].[HostGroupMembers]
-(
-    [HostGroupId],
-    [HostId]
-);
+CREATE NONCLUSTERED INDEX [IX_HostGroupMembers_HostGroupId]
+    ON [monitoring].[HostGroupMembers] ([HostGroupId], [HostId]);
+GO

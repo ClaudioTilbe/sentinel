@@ -11,20 +11,16 @@
     [Unit] NVARCHAR(32) NULL,
 
     [IntervalSeconds] INT NOT NULL
-        CONSTRAINT [DF_Items_IntervalSeconds]
-        DEFAULT (60),
+        CONSTRAINT [DF_Items_IntervalSeconds] DEFAULT (60),
 
     [TimeoutSeconds] INT NOT NULL
-        CONSTRAINT [DF_Items_TimeoutSeconds]
-        DEFAULT (5),
+        CONSTRAINT [DF_Items_TimeoutSeconds] DEFAULT (5),
 
     [HistoryRetentionDays] INT NOT NULL
-        CONSTRAINT [DF_Items_HistoryRetentionDays]
-        DEFAULT (30),
+        CONSTRAINT [DF_Items_HistoryRetentionDays] DEFAULT (30),
 
     [IsEnabled] BIT NOT NULL
-        CONSTRAINT [DF_Items_IsEnabled]
-        DEFAULT (1),
+        CONSTRAINT [DF_Items_IsEnabled] DEFAULT (1),
 
     CONSTRAINT [PK_Items]
         PRIMARY KEY CLUSTERED ([Id]),
@@ -35,11 +31,7 @@
 
     CONSTRAINT [FK_Items_HostInterfaces]
         FOREIGN KEY ([HostId], [HostInterfaceId])
-        REFERENCES [monitoring].[HostInterfaces]
-        (
-            [HostId],
-            [Id]
-        ),
+        REFERENCES [monitoring].[HostInterfaces] ([HostId], [Id]),
 
     CONSTRAINT [UQ_Items_HostId_Key]
         UNIQUE ([HostId], [Key]),
@@ -66,17 +58,15 @@
         CHECK ([HistoryRetentionDays] > 0),
 
     CONSTRAINT [CK_Items_ParametersJson]
-        CHECK
-        (
-            [ParametersJson] IS NULL
-            OR ISJSON([ParametersJson]) = 1
-        )
+        CHECK ([ParametersJson] IS NULL OR ISJSON([ParametersJson]) = 1)
 );
 GO
 
 CREATE NONCLUSTERED INDEX [IX_Items_HostInterface]
-ON [monitoring].[Items]
-(
-    [HostId],
-    [HostInterfaceId]
-);
+    ON [monitoring].[Items] ([HostId], [HostInterfaceId]);
+GO
+
+CREATE NONCLUSTERED INDEX [IX_Items_Enabled]
+    ON [monitoring].[Items] ([HostId], [Id])
+    WHERE [IsEnabled] = 1;
+GO

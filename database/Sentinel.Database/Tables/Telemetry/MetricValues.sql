@@ -14,11 +14,11 @@
 );
 GO
 
-CREATE NONCLUSTERED INDEX
-    [IX_MetricValues_ItemId_TimestampUtc]
-ON [telemetry].[MetricValues]
-(
-    [ItemId],
-    [TimestampUtc] DESC
-)
-INCLUDE ([Value]);
+CREATE NONCLUSTERED INDEX [IX_MetricValues_ItemId_TimestampUtc]
+    ON [telemetry].[MetricValues]
+    (
+        [ItemId],
+        [TimestampUtc] DESC
+    )
+    INCLUDE ([Value]);
+GO

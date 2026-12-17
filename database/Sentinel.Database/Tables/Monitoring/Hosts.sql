@@ -4,14 +4,10 @@
     [Name] NVARCHAR(128) NOT NULL,
     [DisplayName] NVARCHAR(256) NOT NULL,
     [Description] NVARCHAR(1024) NULL,
-
     [IsEnabled] BIT NOT NULL
-        CONSTRAINT [DF_Hosts_IsEnabled]
-        DEFAULT (1),
-
+        CONSTRAINT [DF_Hosts_IsEnabled] DEFAULT (1),
     [CreatedAtUtc] DATETIME2(7) NOT NULL
-        CONSTRAINT [DF_Hosts_CreatedAtUtc]
-        DEFAULT (SYSUTCDATETIME()),
+        CONSTRAINT [DF_Hosts_CreatedAtUtc] DEFAULT (SYSUTCDATETIME()),
 
     CONSTRAINT [PK_Hosts]
         PRIMARY KEY CLUSTERED ([Id]),
@@ -25,3 +21,4 @@
     CONSTRAINT [CK_Hosts_DisplayName]
         CHECK (LEN(TRIM([DisplayName])) > 0)
 );
+GO

@@ -6,12 +6,10 @@
     [LastSuccessAtUtc] DATETIME2(7) NULL,
 
     [Status] INT NOT NULL
-        CONSTRAINT [DF_ItemStates_Status]
-        DEFAULT (0),
+        CONSTRAINT [DF_ItemStates_Status] DEFAULT (0),
 
     [ConsecutiveFailures] INT NOT NULL
-        CONSTRAINT [DF_ItemStates_ConsecutiveFailures]
-        DEFAULT (0),
+        CONSTRAINT [DF_ItemStates_ConsecutiveFailures] DEFAULT (0),
 
     [LastError] NVARCHAR(2048) NULL,
 
@@ -29,13 +27,16 @@
         CHECK ([ConsecutiveFailures] >= 0),
 
     CONSTRAINT [CK_ItemStates_LastSuccessAtUtc]
-        CHECK
-        (
+        CHECK (
             [LastSuccessAtUtc] IS NULL
-            OR
-            (
+            OR (
                 [LastCheckAtUtc] IS NOT NULL
                 AND [LastSuccessAtUtc] <= [LastCheckAtUtc]
             )
         )
 );
+GO
+
+CREATE NONCLUSTERED INDEX [IX_ItemStates_Status]
+    ON [telemetry].[ItemStates] ([Status], [ItemId]);
+GO

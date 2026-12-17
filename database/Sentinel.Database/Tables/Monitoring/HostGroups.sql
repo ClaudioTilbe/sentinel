@@ -13,3 +13,4 @@
     CONSTRAINT [CK_HostGroups_Name]
         CHECK (LEN(TRIM([Name])) > 0)
 );
+GO
