@@ -56,5 +56,60 @@
   <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
   <ItemGroup>
     <Folder Include="Properties" />
+    <Folder Include="Schemas" />
+    <Folder Include="Tables" />
+    <Folder Include="Tables\Monitoring" />
+    <Folder Include="Tables\Telemetry" />
+    <Folder Include="Tables\Events" />
+    <Folder Include="StoredProcedures" />
+    <Folder Include="StoredProcedures\Monitoring" />
+    <Folder Include="StoredProcedures\Telemetry" />
+    <Folder Include="StoredProcedures\Events" />
+    <Folder Include="Views" />
+    <Folder Include="Functions" />
+    <Folder Include="Types" />
+    <Folder Include="Scripts" />
+    <Folder Include="Scripts\Seed" />
+    <Folder Include="Tables\Templates" />
+    <Folder Include="Tables\Notifications" />
+    <Folder Include="Tables\Discovery" />
+    <Folder Include="Tables\Security" />
+    <Folder Include="Tables\Distributed" />
+    <Folder Include="Tables\Topology" />
+    <Folder Include="StoredProcedures\Templates" />
+    <Folder Include="StoredProcedures\Notifications" />
+    <Folder Include="StoredProcedures\Discovery" />
+    <Folder Include="StoredProcedures\Security" />
+    <Folder Include="StoredProcedures\Distributed" />
+    <Folder Include="StoredProcedures\Topology" />
+    <Folder Include="Views\Functions" />
+    <Folder Include="Views\Types" />
+    <Folder Include="Security" />
+    <Folder Include="Security\Roles" />
+    <Folder Include="Security\Permissions" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="Schemas\monitoring.sql" />
+    <Build Include="Schemas\telemetry.sql" />
+    <Build Include="Schemas\events.sql" />
+    <Build Include="Tables\Monitoring\Hosts.sql" />
+    <Build Include="Tables\Monitoring\HostInterfaces.sql" />
+    <Build Include="Tables\Monitoring\HostGroups.sql" />
+    <Build Include="Tables\Monitoring\HostGroupMembers.sql" />
+    <Build Include="Tables\Monitoring\Items.sql" />
+    <Build Include="Tables\Monitoring\Triggers.sql" />
+    <Build Include="Tables\Monitoring\TriggerItems.sql" />
+    <Build Include="Tables\Telemetry\ItemStates.sql" />
+    <Build Include="Tables\Telemetry\MetricValues.sql" />
+    <Build Include="Tables\Telemetry\MetricTrends.sql" />
+    <Build Include="Tables\Telemetry\TriggerStates.sql" />
+    <Build Include="Tables\Events\MonitoringEvents.sql" />
+    <Build Include="Tables\Events\Problems.sql" />
+    <Build Include="Schemas\templates.sql" />
+    <Build Include="Schemas\notifications.sql" />
+    <Build Include="Schemas\discovery.sql" />
+    <Build Include="Schemas\security.sql" />
+    <Build Include="Schemas\distributed.sql" />
+    <Build Include="Schemas\topology.sql" />
   </ItemGroup>
 </Project>

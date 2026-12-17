@@ -1,4 +1,44 @@
-﻿CREATE TABLE [dbo].[HostInterfaces]
+﻿CREATE TABLE [monitoring].[HostInterfaces]
 (
-	[Id] INT NOT NULL PRIMARY KEY
+    [Id] BIGINT IDENTITY(1,1) NOT NULL,
+    [HostId] BIGINT NOT NULL,
+    [Address] NVARCHAR(255) NOT NULL,
+    [Port] INT NULL,
+    [InterfaceType] INT NOT NULL,
+
+    [IsPrimary] BIT NOT NULL
+        CONSTRAINT [DF_HostInterfaces_IsPrimary]
+        DEFAULT (0),
+
+    CONSTRAINT [PK_HostInterfaces]
+        PRIMARY KEY CLUSTERED ([Id]),
+
+    CONSTRAINT [FK_HostInterfaces_Hosts]
+        FOREIGN KEY ([HostId])
+        REFERENCES [monitoring].[Hosts] ([Id]),
+
+    CONSTRAINT [UQ_HostInterfaces_HostId_Id]
+        UNIQUE ([HostId], [Id]),
+
+    CONSTRAINT [CK_HostInterfaces_Address]
+        CHECK (LEN(TRIM([Address])) > 0),
+
+    CONSTRAINT [CK_HostInterfaces_Port]
+        CHECK ([Port] IS NULL OR [Port] BETWEEN 1 AND 65535),
+
+    CONSTRAINT [CK_HostInterfaces_InterfaceType]
+        CHECK ([InterfaceType] IN (1, 2, 3, 4, 5)),
+
+    CONSTRAINT [CK_HostInterfaces_IcmpPort]
+        CHECK ([InterfaceType] <> 1 OR [Port] IS NULL)
+);
+GO
+
+CREATE UNIQUE NONCLUSTERED INDEX
+    [UX_HostInterfaces_Primary]
+ON [monitoring].[HostInterfaces]
+(
+    [HostId],
+    [InterfaceType]
 )
+WHERE [IsPrimary] = 1;

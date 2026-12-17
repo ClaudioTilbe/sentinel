@@ -10,7 +10,7 @@
     <Project Path="src/Sentinel.Server/Sentinel.Server.csproj" />
   </Folder>
   <Folder Name="/database/">
-    <Project Path="database/Sentinel.Database/Sentinel.Database.sqlproj">
+    <Project Path="database/Sentinel.Database/Sentinel.Database.sqlproj" Id="fa00296b-fb55-4077-9e93-849ed2126cfe">
       <Build />
       <Deploy />
     </Project>
