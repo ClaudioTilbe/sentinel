@@ -122,5 +122,11 @@
     <Build Include="Tables\Templates\TemplateTriggers.sql" />
     <Build Include="Tables\Templates\TemplateTriggerItems.sql" />
     <Build Include="Tables\Templates\HostTemplates.sql" />
+    <Build Include="Tables\Distributed\Proxies.sql" />
+    <Build Include="Tables\Distributed\AgentRegistrations.sql" />
+    <Build Include="Tables\Discovery\DiscoveryRules.sql" />
+    <Build Include="Tables\Discovery\DiscoveryChecks.sql" />
+    <Build Include="Tables\Discovery\DiscoveredHosts.sql" />
+    <Build Include="Tables\Discovery\DiscoveredServices.sql" />
   </ItemGroup>
 </Project>
