@@ -128,5 +128,15 @@
     <Build Include="Tables\Discovery\DiscoveryChecks.sql" />
     <Build Include="Tables\Discovery\DiscoveredHosts.sql" />
     <Build Include="Tables\Discovery\DiscoveredServices.sql" />
+    <Build Include="Tables\Notifications\MediaTypes.sql" />
+    <Build Include="Tables\Notifications\UserMedia.sql" />
+    <Build Include="Tables\Notifications\Actions.sql" />
+    <Build Include="Tables\Notifications\ActionConditions.sql" />
+    <Build Include="Tables\Notifications\ActionOperations.sql" />
+    <Build Include="Tables\Notifications\Alerts.sql" />
+    <Build Include="Tables\Topology\NetworkMaps.sql" />
+    <Build Include="Tables\Topology\NetworkInterfaces.sql" />
+    <Build Include="Tables\Topology\MapNodes.sql" />
+    <Build Include="Tables\Topology\MapLinks.sql" />
   </ItemGroup>
 </Project>
