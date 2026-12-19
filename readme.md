@@ -1,4 +1,3 @@
-
 # Sentinel
 
 Sentinel es un software de código abierto orientado al monitoreo de redes, dispositivos y sistemas informáticos.
@@ -6,8 +5,6 @@ Sentinel es un software de código abierto orientado al monitoreo de redes, disp
 El proyecto tiene como objetivo desarrollar una plataforma centralizada capaz de supervisar la disponibilidad, el rendimiento y el estado operativo de diferentes dispositivos, mediante la recolección de métricas, la evaluación de condiciones y la detección automática de problemas.
 
 Su desarrollo está inspirado en plataformas de monitoreo como Zabbix, buscando construir una solución modular, extensible y escalable utilizando el ecosistema .NET.
-
-> Actualmente, Sentinel se encuentra en una etapa inicial de desarrollo.
 
 ## Objetivos
 
@@ -53,6 +50,46 @@ Sentinel está diseñado mediante una arquitectura modular, separando las respon
 | Sentinel.Web | Interfaz web de administración y monitoreo |
 | Sentinel.Database | Definición y gestión de la base de datos |
 
+## Base de datos
+
+La persistencia de datos se basa en SQL Server, utilizando un modelo relacional organizado en esquemas independientes según las responsabilidades funcionales del sistema.
+
+La definición y evolución de la base de datos se gestiona mediante SQL Server Database Project, permitiendo mantener sus objetos versionados junto con el código fuente.
+
+El acceso a datos se realiza mediante ADO.NET, sin utilizar frameworks ORM, priorizando el control explícito sobre las consultas, las transacciones y el rendimiento de las operaciones.
+
+### Estrategias de persistencia
+
+- Organización de objetos mediante esquemas funcionales.
+- Procedimientos almacenados para operaciones de persistencia y consulta.
+- Inserción masiva de métricas mediante SqlBulkCopy.
+- Integridad referencial mediante claves y restricciones.
+- Optimización de consultas mediante índices.
+- Almacenamiento de fechas y horas en UTC.
+- Agregación y retención de métricas históricas.
+- Gestión explícita de transacciones y concurrencia.
+
+### Códigos de error
+
+Los procedimientos almacenados utilizan códigos de error personalizados mediante la instrucción `THROW` de SQL Server.
+
+Los códigos se organizan en rangos reservados por esquema, facilitando la identificación, clasificación y gestión de errores desde la capa de aplicación.
+
+| Rango | Esquema | Responsabilidad |
+|---|---|---|
+| 50000 – 50999 | — | Pruebas y validaciones de base de datos |
+| 51000 – 51999 | `monitoring` | Dispositivos, interfaces, grupos, ítems y triggers |
+| 52000 – 52999 | `telemetry` | Métricas, tendencias y estados operativos |
+| 53000 – 53999 | `events` | Eventos y gestión de problemas |
+| 54000 – 54999 | `security` | Usuarios, roles, permisos y credenciales |
+| 55000 – 55999 | `templates` | Plantillas de monitoreo |
+| 56000 – 56999 | `distributed` | Agentes y proxies de monitoreo |
+| 57000 – 57999 | `discovery` | Descubrimiento de dispositivos y servicios |
+| 58000 – 58999 | `notifications` | Acciones, notificaciones y alertas |
+| 59000 – 59999 | `topology` | Mapas, interfaces y topología de red |
+
+Cada código identifica una condición de error específica y puede reutilizarse entre procedimientos almacenados cuando representa la misma condición.
+
 ## Estructura del repositorio
 
 ```text
@@ -76,6 +113,8 @@ Sentinel/
 ├── deploy/
 ├── scripts/
 │
+├── .editorconfig
+├── .gitattributes
 ├── .gitignore
 ├── README.md
 └── Sentinel.slnx
@@ -83,98 +122,98 @@ Sentinel/
 
 ## Roadmap
 
-El desarrollo se realizará de forma incremental, priorizando inicialmente la construcción de un núcleo funcional de monitoreo.
+El desarrollo se plantea de forma incremental, mediante fases que abarcan desde la definición de la arquitectura hasta la distribución de una plataforma integral de monitoreo.
 
-### Fase 01 — Estructura y arquitectura
+### 01 · Estructura y arquitectura
 
-- [x] Definición de la arquitectura del sistema.
-- [x] Selección de tecnologías.
-- [x] Creación de la solución y sus proyectos.
-- [x] Organización del repositorio.
-- [x] Inicialización del control de versiones.
+- Definición de la arquitectura del sistema.
+- Selección de tecnologías.
+- Creación de la solución y sus proyectos.
+- Organización del repositorio.
+- Inicialización del control de versiones.
 
-### Fase 02 — Modelo de dominio
+### 02 · Modelo de dominio
 
-- [ ] Implementación de las entidades principales.
-- [ ] Definición de enumeraciones.
-- [ ] Definición de relaciones entre entidades.
-- [ ] Implementación de reglas y validaciones del dominio.
+- Implementación de las entidades principales.
+- Definición de enumeraciones.
+- Definición de relaciones entre entidades.
+- Implementación de reglas y validaciones del dominio.
 
-### Fase 03 — Base de datos
+### 03 · Base de datos
 
-- [ ] Definición del modelo relacional.
-- [ ] Creación de esquemas y tablas.
-- [ ] Implementación de claves y restricciones.
-- [ ] Creación de índices.
-- [ ] Implementación de procedimientos almacenados.
-- [ ] Estrategias de almacenamiento de métricas.
+- Definición del modelo relacional.
+- Creación de esquemas y tablas.
+- Implementación de claves y restricciones.
+- Creación de índices.
+- Implementación de procedimientos almacenados.
+- Estrategias de almacenamiento de métricas.
 
-### Fase 04 — Aplicación e infraestructura
+### 04 · Aplicación e infraestructura
 
-- [ ] Definición de interfaces y contratos.
-- [ ] Implementación de repositorios mediante ADO.NET.
-- [ ] Gestión de conexiones a SQL Server.
-- [ ] Implementación de casos de uso.
-- [ ] Persistencia masiva de métricas.
+- Definición de interfaces y contratos.
+- Implementación de repositorios mediante ADO.NET.
+- Gestión de conexiones a SQL Server.
+- Implementación de casos de uso.
+- Persistencia masiva de métricas.
 
-### Fase 05 — Motor de monitoreo
+### 05 · Motor de monitoreo
 
-- [ ] Planificador de comprobaciones.
-- [ ] Ejecución concurrente de tareas.
-- [ ] Implementación de monitoreo mediante ICMP.
-- [ ] Recolección y procesamiento de métricas.
-- [ ] Gestión del estado de las comprobaciones.
-- [ ] Almacenamiento histórico.
+- Planificador de comprobaciones.
+- Ejecución concurrente de tareas.
+- Implementación de monitoreo mediante ICMP.
+- Recolección y procesamiento de métricas.
+- Gestión del estado de las comprobaciones.
+- Almacenamiento histórico.
 
-### Fase 06 — Detección de problemas
+### 06 · Detección de problemas
 
-- [ ] Evaluación de triggers.
-- [ ] Generación de eventos.
-- [ ] Detección de problemas.
-- [ ] Gestión de recuperación de problemas.
-- [ ] Clasificación por niveles de severidad.
+- Evaluación de triggers.
+- Generación de eventos.
+- Detección de problemas.
+- Gestión de recuperación de problemas.
+- Clasificación por niveles de severidad.
 
-### Fase 07 — API e interfaz web
+### 07 · API e interfaz web
 
-- [ ] Desarrollo de la API REST.
-- [ ] Implementación de autenticación y autorización.
-- [ ] Desarrollo de la interfaz Angular.
-- [ ] Administración de dispositivos y grupos.
-- [ ] Configuración de métricas y triggers.
-- [ ] Visualización de métricas históricas.
-- [ ] Dashboard de monitoreo.
-- [ ] Actualizaciones en tiempo real mediante SignalR.
+- Desarrollo de la API REST.
+- Implementación de autenticación y autorización.
+- Desarrollo de la interfaz Angular.
+- Administración de dispositivos y grupos.
+- Configuración de métricas y triggers.
+- Visualización de métricas históricas.
+- Dashboard de monitoreo.
+- Actualizaciones en tiempo real mediante SignalR.
 
-### Fase 08 — Agente de monitoreo
+### 08 · Agente de monitoreo
 
-- [ ] Definición del protocolo de comunicación.
-- [ ] Comunicación segura entre agente y servidor.
-- [ ] Recolección de métricas del sistema operativo.
-- [ ] Monitoreo de CPU, memoria, disco y red.
-- [ ] Implementación como servicio del sistema operativo.
-- [ ] Compatibilidad con Windows y Linux.
+- Definición del protocolo de comunicación.
+- Comunicación segura entre agente y servidor.
+- Recolección de métricas del sistema operativo.
+- Monitoreo de CPU, memoria, disco y red.
+- Implementación como servicio del sistema operativo.
+- Compatibilidad con Windows y Linux.
 
-### Fase 09 — Funcionalidades avanzadas
+### 09 · Funcionalidades avanzadas
 
-- [ ] Monitoreo mediante SNMP.
-- [ ] Monitoreo de servicios TCP y HTTP.
-- [ ] Descubrimiento automático de dispositivos.
-- [ ] Plantillas de monitoreo.
-- [ ] Sistema de notificaciones.
-- [ ] Mapas interactivos de red.
-- [ ] Agregación y retención de métricas históricas.
-- [ ] Monitoreo distribuido mediante proxies.
+- Monitoreo mediante SNMP.
+- Monitoreo de servicios TCP y HTTP.
+- Descubrimiento automático de dispositivos.
+- Plantillas de monitoreo.
+- Sistema de notificaciones.
+- Mapas interactivos de red.
+- Agregación y retención de métricas históricas.
+- Monitoreo distribuido mediante proxies.
 
-### Fase 10 — Calidad y distribución
+### 10 · Calidad y distribución
 
-- [ ] Pruebas unitarias y de integración.
-- [ ] Pruebas de rendimiento y escalabilidad.
-- [ ] Optimización del motor de monitoreo.
-- [ ] Revisión de seguridad.
-- [ ] Documentación técnica.
-- [ ] Integración y distribución continua.
-- [ ] Automatización del despliegue.
-- [ ] Publicación de la primera versión estable.
+- Pruebas unitarias y de integración.
+- Pruebas de rendimiento y escalabilidad.
+- Optimización del motor de monitoreo.
+- Revisión de seguridad.
+- Documentación técnica.
+- Integración y distribución continua.
+- Automatización del despliegue.
+- Publicación de la primera versión estable.
 
 ## Principios de desarrollo
 
@@ -189,4 +228,4 @@ El desarrollo se realizará de forma incremental, priorizando inicialmente la co
 
 ## Estado del proyecto
 
-Sentinel se encuentra actualmente en desarrollo activo. Su arquitectura, funcionalidades y decisiones técnicas podrán evolucionar durante las diferentes etapas del proyecto.
+Sentinel se encuentra en desarrollo activo. Su arquitectura, funcionalidades y decisiones técnicas podrán evolucionar durante las diferentes etapas del proyecto.
