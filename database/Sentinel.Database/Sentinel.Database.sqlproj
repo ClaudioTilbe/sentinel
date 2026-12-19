@@ -93,6 +93,8 @@
     <Folder Include="StoredProcedures\Monitoring\HostGroupMembers" />
     <Folder Include="StoredProcedures\Monitoring\Items" />
     <Folder Include="StoredProcedures\Monitoring\Triggers" />
+    <Folder Include="StoredProcedures\Monitoring\TriggerItems" />
+    <Folder Include="StoredProcedures\Telemetry\ItemStates" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="Schemas\monitoring.sql" />
@@ -178,5 +180,10 @@
     <Build Include="StoredProcedures\Monitoring\Triggers\Trigger_Update.sql" />
     <Build Include="StoredProcedures\Monitoring\Triggers\Trigger_Enable.sql" />
     <Build Include="StoredProcedures\Monitoring\Triggers\Trigger_Disable.sql" />
+    <Build Include="StoredProcedures\Monitoring\TriggerItems\TriggerItem_Add.sql" />
+    <Build Include="StoredProcedures\Monitoring\TriggerItems\TriggerItem_Remove.sql" />
+    <Build Include="StoredProcedures\Monitoring\TriggerItems\TriggerItem_GetByTriggerId.sql" />
+    <Build Include="StoredProcedures\Telemetry\ItemStates\ItemState_Upsert.sql" />
+    <Build Include="StoredProcedures\Telemetry\ItemStates\ItemState_GetByItemId.sql" />
   </ItemGroup>
 </Project>
