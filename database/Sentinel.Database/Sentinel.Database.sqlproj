@@ -87,6 +87,12 @@
     <Folder Include="Security" />
     <Folder Include="Security\Roles" />
     <Folder Include="Security\Permissions" />
+    <Folder Include="StoredProcedures\Monitoring\Hosts" />
+    <Folder Include="StoredProcedures\Monitoring\HostInterfaces" />
+    <Folder Include="StoredProcedures\Monitoring\HostGroups" />
+    <Folder Include="StoredProcedures\Monitoring\HostGroupMembers" />
+    <Folder Include="StoredProcedures\Monitoring\Items" />
+    <Folder Include="StoredProcedures\Monitoring\Triggers" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="Schemas\monitoring.sql" />
@@ -138,5 +144,39 @@
     <Build Include="Tables\Topology\NetworkInterfaces.sql" />
     <Build Include="Tables\Topology\MapNodes.sql" />
     <Build Include="Tables\Topology\MapLinks.sql" />
+    <Build Include="StoredProcedures\Monitoring\Hosts\Host_Create.sql" />
+    <Build Include="StoredProcedures\Monitoring\Hosts\Host_GetById.sql" />
+    <Build Include="StoredProcedures\Monitoring\Hosts\Host_GetByName.sql" />
+    <Build Include="StoredProcedures\Monitoring\Hosts\Host_GetAll.sql" />
+    <Build Include="StoredProcedures\Monitoring\Hosts\Host_Update.sql" />
+    <Build Include="StoredProcedures\Monitoring\Hosts\Host_Enable.sql" />
+    <Build Include="StoredProcedures\Monitoring\Hosts\Host_Disable.sql" />
+    <Build Include="StoredProcedures\Monitoring\HostInterfaces\HostInterface_Create.sql" />
+    <Build Include="StoredProcedures\Monitoring\HostInterfaces\HostInterface_GetById.sql" />
+    <Build Include="StoredProcedures\Monitoring\HostInterfaces\HostInterface_GetByHostId.sql" />
+    <Build Include="StoredProcedures\Monitoring\HostInterfaces\HostInterface_Update.sql" />
+    <Build Include="StoredProcedures\Monitoring\HostInterfaces\HostInterface_SetPrimary.sql" />
+    <Build Include="StoredProcedures\Monitoring\HostInterfaces\HostInterface_Delete.sql" />
+    <Build Include="StoredProcedures\Monitoring\HostGroups\HostGroup_Create.sql" />
+    <Build Include="StoredProcedures\Monitoring\HostGroups\HostGroup_GetById.sql" />
+    <Build Include="StoredProcedures\Monitoring\HostGroups\HostGroup_GetAll.sql" />
+    <Build Include="StoredProcedures\Monitoring\HostGroups\HostGroup_Update.sql" />
+    <Build Include="StoredProcedures\Monitoring\HostGroups\HostGroup_Delete.sql" />
+    <Build Include="StoredProcedures\Monitoring\HostGroupMembers\HostGroupMember_Add.sql" />
+    <Build Include="StoredProcedures\Monitoring\HostGroupMembers\HostGroupMember_Remove.sql" />
+    <Build Include="StoredProcedures\Monitoring\HostGroupMembers\HostGroupMember_GetByHostId.sql" />
+    <Build Include="StoredProcedures\Monitoring\Items\Item_Create.sql" />
+    <Build Include="StoredProcedures\Monitoring\Items\Item_GetById.sql" />
+    <Build Include="StoredProcedures\Monitoring\Items\Item_GetByHostId.sql" />
+    <Build Include="StoredProcedures\Monitoring\Items\Item_GetEnabled.sql" />
+    <Build Include="StoredProcedures\Monitoring\Items\Item_Update.sql" />
+    <Build Include="StoredProcedures\Monitoring\Items\Item_Enable.sql" />
+    <Build Include="StoredProcedures\Monitoring\Items\Item_Disable.sql" />
+    <Build Include="StoredProcedures\Monitoring\Triggers\Trigger_Create.sql" />
+    <Build Include="StoredProcedures\Monitoring\Triggers\Trigger_GetById.sql" />
+    <Build Include="StoredProcedures\Monitoring\Triggers\Trigger_GetEnabled.sql" />
+    <Build Include="StoredProcedures\Monitoring\Triggers\Trigger_Update.sql" />
+    <Build Include="StoredProcedures\Monitoring\Triggers\Trigger_Enable.sql" />
+    <Build Include="StoredProcedures\Monitoring\Triggers\Trigger_Disable.sql" />
   </ItemGroup>
 </Project>
