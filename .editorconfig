@@ -1,6 +1,6 @@
 root = true
 
-[*]
+[*.sh]
 end_of_line = lf
 
 [*.bat]

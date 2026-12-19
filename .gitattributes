@@ -1,30 +1,10 @@
-# Default line endings
-* text=auto eol=lf
+# Automatic text normalization
+* text=auto
 
-# .NET
-*.cs text eol=lf
-*.csproj text eol=lf
-*.slnx text eol=lf
-
-# SQL Server
-*.sql text eol=lf
-*.sqlproj text eol=lf
-
-# Angular
-*.ts text eol=lf
-*.html text eol=lf
-*.scss text eol=lf
-
-# Configuration and documentation
-*.json text eol=lf
-*.xml text eol=lf
-*.yml text eol=lf
-*.yaml text eol=lf
-*.md text eol=lf
-
-# Scripts
+# Shell scripts
 *.sh text eol=lf
-*.ps1 text eol=lf
+
+# Windows scripts
 *.bat text eol=crlf
 *.cmd text eol=crlf
 

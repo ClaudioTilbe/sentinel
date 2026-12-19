@@ -95,6 +95,7 @@
     <Folder Include="StoredProcedures\Monitoring\Triggers" />
     <Folder Include="StoredProcedures\Monitoring\TriggerItems" />
     <Folder Include="StoredProcedures\Telemetry\ItemStates" />
+    <Folder Include="StoredProcedures\Telemetry\MetricValues" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="Schemas\monitoring.sql" />
@@ -185,5 +186,8 @@
     <Build Include="StoredProcedures\Monitoring\TriggerItems\TriggerItem_GetByTriggerId.sql" />
     <Build Include="StoredProcedures\Telemetry\ItemStates\ItemState_Upsert.sql" />
     <Build Include="StoredProcedures\Telemetry\ItemStates\ItemState_GetByItemId.sql" />
+    <Build Include="StoredProcedures\Telemetry\MetricValues\Metric_GetHistory.sql" />
+    <Build Include="StoredProcedures\Telemetry\MetricValues\Metric_GetLatest.sql" />
+    <Build Include="StoredProcedures\Telemetry\MetricValues\Metric_PurgeExpired.sql" />
   </ItemGroup>
 </Project>
