@@ -1,11 +1,20 @@
 ﻿CREATE PROCEDURE [telemetry].[TriggerState_Upsert]
     @TriggerId BIGINT,
     @Status INT,
-    @EvaluationAtUtc DATETIME2(7)
+    @EvaluationAtUtc DATETIME2(7),
+    @Applied BIT OUTPUT,
+    @StateChanged BIT OUTPUT,
+    @PreviousStatus INT OUTPUT,
+    @CurrentStatus INT OUTPUT
 AS
 BEGIN
     SET NOCOUNT ON;
     SET XACT_ABORT ON;
+
+    SET @Applied = 0;
+    SET @StateChanged = 0;
+    SET @PreviousStatus = 0;
+    SET @CurrentStatus = 0;
 
     IF @TriggerId IS NULL
         THROW 52025, 'Trigger identifier is required.', 1;
@@ -17,17 +26,22 @@ BEGIN
         THROW 52027, 'Evaluation timestamp is required.', 1;
 
     DECLARE @ExistingTriggerId BIGINT;
-    DECLARE @PreviousStatus INT = 0;
     DECLARE @LastEvaluationAtUtc DATETIME2(7);
-    DECLARE @StateChanged BIT = 0;
+    DECLARE @OwnTransaction BIT = 0;
 
     BEGIN TRY
-        BEGIN TRANSACTION;
+
+        IF @@TRANCOUNT = 0
+        BEGIN
+            BEGIN TRANSACTION;
+            SET @OwnTransaction = 1;
+        END;
 
         IF NOT EXISTS
         (
             SELECT 1
-            FROM [monitoring].[Triggers] WITH (HOLDLOCK)
+            FROM [monitoring].[Triggers]
+                WITH (UPDLOCK, HOLDLOCK)
             WHERE [Id] = @TriggerId
         )
             THROW 51057, 'Trigger does not exist.', 1;
@@ -40,17 +54,15 @@ BEGIN
             WITH (UPDLOCK, HOLDLOCK)
         WHERE [TriggerId] = @TriggerId;
 
+        SET @CurrentStatus = @PreviousStatus;
+
         -- Ignore duplicated or outdated evaluations.
         IF @LastEvaluationAtUtc IS NOT NULL
             AND @EvaluationAtUtc <= @LastEvaluationAtUtc
         BEGIN
-            COMMIT TRANSACTION;
 
-            SELECT
-                CAST(0 AS BIT) AS [Applied],
-                CAST(0 AS BIT) AS [StateChanged],
-                @PreviousStatus AS [PreviousStatus],
-                @PreviousStatus AS [CurrentStatus];
+            IF @OwnTransaction = 1
+                COMMIT TRANSACTION;
 
             RETURN;
         END;
@@ -97,19 +109,20 @@ BEGIN
             WHERE [TriggerId] = @TriggerId;
         END;
 
-        COMMIT TRANSACTION;
+        SET @Applied = 1;
+        SET @CurrentStatus = @Status;
 
-        SELECT
-            CAST(1 AS BIT) AS [Applied],
-            @StateChanged AS [StateChanged],
-            @PreviousStatus AS [PreviousStatus],
-            @Status AS [CurrentStatus];
+        IF @OwnTransaction = 1
+            COMMIT TRANSACTION;
 
     END TRY
     BEGIN CATCH
 
-        IF XACT_STATE() <> 0
+        IF @OwnTransaction = 1
+            AND XACT_STATE() <> 0
+        BEGIN
             ROLLBACK TRANSACTION;
+        END;
 
         THROW;
 

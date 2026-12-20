@@ -23,17 +23,23 @@ BEGIN
     DECLARE @RecoveryEventId BIGINT;
     DECLARE @StartedAtUtc DATETIME2(7);
 
-    DECLARE @StateResult TABLE
-    (
-        [Applied] BIT NOT NULL,
-        [StateChanged] BIT NOT NULL,
-        [PreviousStatus] INT NOT NULL,
-        [CurrentStatus] INT NOT NULL
-    );
+    DECLARE @Applied BIT;
+    DECLARE @StateChanged BIT;
+    DECLARE @PreviousStatus INT;
+    DECLARE @CurrentStatus INT;
+
+    DECLARE @Resolved BIT = 0;
+    DECLARE @OwnTransaction BIT = 0;
 
     BEGIN TRY
-        BEGIN TRANSACTION;
 
+        IF @@TRANCOUNT = 0
+        BEGIN
+            BEGIN TRANSACTION;
+            SET @OwnTransaction = 1;
+        END;
+
+        -- Serialize problem operations for the same trigger.
         SELECT
             @ExistingTriggerId = [Id]
         FROM [monitoring].[Triggers]
@@ -43,17 +49,14 @@ BEGIN
         IF @ExistingTriggerId IS NULL
             THROW 51057, 'Trigger does not exist.', 1;
 
-        INSERT INTO @StateResult
-        (
-            [Applied],
-            [StateChanged],
-            [PreviousStatus],
-            [CurrentStatus]
-        )
         EXEC [telemetry].[TriggerState_Upsert]
             @TriggerId = @TriggerId,
             @Status = 1,
-            @EvaluationAtUtc = @OccurredAtUtc;
+            @EvaluationAtUtc = @OccurredAtUtc,
+            @Applied = @Applied OUTPUT,
+            @StateChanged = @StateChanged OUTPUT,
+            @PreviousStatus = @PreviousStatus OUTPUT,
+            @CurrentStatus = @CurrentStatus OUTPUT;
 
         SELECT
             @ProblemId = [Id],
@@ -63,80 +66,60 @@ BEGIN
         WHERE [TriggerId] = @TriggerId
             AND [ResolvedAtUtc] IS NULL;
 
-        -- Ignore duplicated or outdated evaluations.
-        IF EXISTS
-        (
-            SELECT 1
-            FROM @StateResult
-            WHERE [Applied] = 0
-        )
+        -- Resolve a problem only when the evaluation
+        -- was accepted and an active problem exists.
+        IF @Applied = 1
+            AND @ProblemId IS NOT NULL
         BEGIN
-            COMMIT TRANSACTION;
 
-            SELECT
-                @ProblemId AS [ProblemId],
-                CAST(NULL AS BIGINT) AS [RecoveryEventId],
-                CAST(0 AS BIT) AS [Resolved],
-                CAST(0 AS BIT) AS [Applied];
+            IF @OccurredAtUtc < @StartedAtUtc
+                THROW 53010, 'Recovery timestamp cannot precede problem start.', 1;
 
-            RETURN;
+            INSERT INTO [events].[MonitoringEvents]
+            (
+                [TriggerId],
+                [Type],
+                [OccurredAtUtc],
+                [Message]
+            )
+            VALUES
+            (
+                @TriggerId,
+                2,
+                @OccurredAtUtc,
+                @Message
+            );
+
+            SET @RecoveryEventId =
+                CAST(SCOPE_IDENTITY() AS BIGINT);
+
+            UPDATE [events].[Problems]
+            SET
+                [RecoveryEventId] = @RecoveryEventId,
+                [ResolvedAtUtc] = @OccurredAtUtc
+            WHERE [Id] = @ProblemId;
+
+            SET @Resolved = 1;
+
         END;
 
-        -- A healthy trigger does not necessarily have
-        -- an active problem to resolve.
-        IF @ProblemId IS NULL
-        BEGIN
+        IF @OwnTransaction = 1
             COMMIT TRANSACTION;
-
-            SELECT
-                CAST(NULL AS BIGINT) AS [ProblemId],
-                CAST(NULL AS BIGINT) AS [RecoveryEventId],
-                CAST(0 AS BIT) AS [Resolved],
-                CAST(1 AS BIT) AS [Applied];
-
-            RETURN;
-        END;
-
-        IF @OccurredAtUtc < @StartedAtUtc
-            THROW 53010, 'Recovery timestamp cannot precede problem start.', 1;
-
-        INSERT INTO [events].[MonitoringEvents]
-        (
-            [TriggerId],
-            [Type],
-            [OccurredAtUtc],
-            [Message]
-        )
-        VALUES
-        (
-            @TriggerId,
-            2,
-            @OccurredAtUtc,
-            @Message
-        );
-
-        SET @RecoveryEventId =
-            CAST(SCOPE_IDENTITY() AS BIGINT);
-
-        UPDATE [events].[Problems]
-        SET
-            [RecoveryEventId] = @RecoveryEventId,
-            [ResolvedAtUtc] = @OccurredAtUtc
-        WHERE [Id] = @ProblemId;
-
-        COMMIT TRANSACTION;
 
         SELECT
             @ProblemId AS [ProblemId],
             @RecoveryEventId AS [RecoveryEventId],
-            CAST(1 AS BIT) AS [Resolved],
-            CAST(1 AS BIT) AS [Applied];
+            @Resolved AS [Resolved],
+            @Applied AS [Applied];
 
     END TRY
     BEGIN CATCH
 
-        IF XACT_STATE() <> 0
+        IF @OwnTransaction = 1
+            AND XACT_STATE() <> 0
+        BEGIN
             ROLLBACK TRANSACTION;
+        END;
 
         THROW;
 

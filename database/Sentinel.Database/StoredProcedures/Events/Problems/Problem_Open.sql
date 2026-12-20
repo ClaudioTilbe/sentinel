@@ -23,16 +23,21 @@ BEGIN
     DECLARE @ProblemId BIGINT;
     DECLARE @OpeningEventId BIGINT;
 
-    DECLARE @StateResult TABLE
-    (
-        [Applied] BIT NOT NULL,
-        [StateChanged] BIT NOT NULL,
-        [PreviousStatus] INT NOT NULL,
-        [CurrentStatus] INT NOT NULL
-    );
+    DECLARE @Applied BIT;
+    DECLARE @StateChanged BIT;
+    DECLARE @PreviousStatus INT;
+    DECLARE @CurrentStatus INT;
+
+    DECLARE @Created BIT = 0;
+    DECLARE @OwnTransaction BIT = 0;
 
     BEGIN TRY
-        BEGIN TRANSACTION;
+
+        IF @@TRANCOUNT = 0
+        BEGIN
+            BEGIN TRANSACTION;
+            SET @OwnTransaction = 1;
+        END;
 
         -- Serialize problem operations for the same trigger.
         SELECT
@@ -48,17 +53,14 @@ BEGIN
         IF @IsEnabled = 0
             THROW 53009, 'Cannot open a problem for a disabled trigger.', 1;
 
-        INSERT INTO @StateResult
-        (
-            [Applied],
-            [StateChanged],
-            [PreviousStatus],
-            [CurrentStatus]
-        )
         EXEC [telemetry].[TriggerState_Upsert]
             @TriggerId = @TriggerId,
             @Status = 2,
-            @EvaluationAtUtc = @OccurredAtUtc;
+            @EvaluationAtUtc = @OccurredAtUtc,
+            @Applied = @Applied OUTPUT,
+            @StateChanged = @StateChanged OUTPUT,
+            @PreviousStatus = @PreviousStatus OUTPUT,
+            @CurrentStatus = @CurrentStatus OUTPUT;
 
         SELECT
             @ProblemId = [Id],
@@ -68,94 +70,75 @@ BEGIN
         WHERE [TriggerId] = @TriggerId
             AND [ResolvedAtUtc] IS NULL;
 
-        -- Ignore duplicated or outdated evaluations.
-        IF EXISTS
-        (
-            SELECT 1
-            FROM @StateResult
-            WHERE [Applied] = 0
-        )
+        -- Create a problem only when the evaluation
+        -- was accepted and no active problem exists.
+        IF @Applied = 1
+            AND @ProblemId IS NULL
         BEGIN
-            COMMIT TRANSACTION;
 
-            SELECT
-                @ProblemId AS [ProblemId],
-                @OpeningEventId AS [OpeningEventId],
-                CAST(0 AS BIT) AS [Created],
-                CAST(0 AS BIT) AS [Applied];
+            INSERT INTO [events].[MonitoringEvents]
+            (
+                [TriggerId],
+                [Type],
+                [OccurredAtUtc],
+                [Message]
+            )
+            VALUES
+            (
+                @TriggerId,
+                1,
+                @OccurredAtUtc,
+                @Message
+            );
 
-            RETURN;
+            SET @OpeningEventId =
+                CAST(SCOPE_IDENTITY() AS BIGINT);
+
+            INSERT INTO [events].[Problems]
+            (
+                [TriggerId],
+                [OpeningEventId],
+                [RecoveryEventId],
+                [StartedAtUtc],
+                [ResolvedAtUtc],
+                [Severity],
+                [IsAcknowledged]
+            )
+            VALUES
+            (
+                @TriggerId,
+                @OpeningEventId,
+                NULL,
+                @OccurredAtUtc,
+                NULL,
+                @Severity,
+                0
+            );
+
+            SET @ProblemId =
+                CAST(SCOPE_IDENTITY() AS BIGINT);
+
+            SET @Created = 1;
+
         END;
 
-        -- Do not create another problem if one is already active.
-        IF @ProblemId IS NOT NULL
-        BEGIN
+        IF @OwnTransaction = 1
             COMMIT TRANSACTION;
-
-            SELECT
-                @ProblemId AS [ProblemId],
-                @OpeningEventId AS [OpeningEventId],
-                CAST(0 AS BIT) AS [Created],
-                CAST(1 AS BIT) AS [Applied];
-
-            RETURN;
-        END;
-
-        INSERT INTO [events].[MonitoringEvents]
-        (
-            [TriggerId],
-            [Type],
-            [OccurredAtUtc],
-            [Message]
-        )
-        VALUES
-        (
-            @TriggerId,
-            1,
-            @OccurredAtUtc,
-            @Message
-        );
-
-        SET @OpeningEventId =
-            CAST(SCOPE_IDENTITY() AS BIGINT);
-
-        INSERT INTO [events].[Problems]
-        (
-            [TriggerId],
-            [OpeningEventId],
-            [RecoveryEventId],
-            [StartedAtUtc],
-            [ResolvedAtUtc],
-            [Severity],
-            [IsAcknowledged]
-        )
-        VALUES
-        (
-            @TriggerId,
-            @OpeningEventId,
-            NULL,
-            @OccurredAtUtc,
-            NULL,
-            @Severity,
-            0
-        );
-
-        SET @ProblemId =
-            CAST(SCOPE_IDENTITY() AS BIGINT);
-
-        COMMIT TRANSACTION;
 
         SELECT
             @ProblemId AS [ProblemId],
             @OpeningEventId AS [OpeningEventId],
-            CAST(1 AS BIT) AS [Created],
-            CAST(1 AS BIT) AS [Applied];
+            @Created AS [Created],
+            @Applied AS [Applied];
 
     END TRY
     BEGIN CATCH
 
-        IF XACT_STATE() <> 0
+        IF @OwnTransaction = 1
+            AND XACT_STATE() <> 0
+        BEGIN
             ROLLBACK TRANSACTION;
+        END;
 
         THROW;
 
