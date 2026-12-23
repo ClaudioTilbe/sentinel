@@ -96,6 +96,16 @@
     <Folder Include="StoredProcedures\Monitoring\TriggerItems" />
     <Folder Include="StoredProcedures\Telemetry\ItemStates" />
     <Folder Include="StoredProcedures\Telemetry\MetricValues" />
+    <Folder Include="StoredProcedures\Telemetry\MetricTrends" />
+    <Folder Include="StoredProcedures\Telemetry\TriggerStates" />
+    <Folder Include="StoredProcedures\Events\MonitoringEvents" />
+    <Folder Include="StoredProcedures\Events\Problems" />
+    <Folder Include="StoredProcedures\Security\Users" />
+    <Folder Include="StoredProcedures\Security\Roles" />
+    <Folder Include="StoredProcedures\Security\Permissions" />
+    <Folder Include="StoredProcedures\Security\UserRoles" />
+    <Folder Include="StoredProcedures\Security\RolePermissions" />
+    <Folder Include="StoredProcedures\Security\Credentials" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="Schemas\monitoring.sql" />
@@ -189,5 +199,32 @@
     <Build Include="StoredProcedures\Telemetry\MetricValues\Metric_GetHistory.sql" />
     <Build Include="StoredProcedures\Telemetry\MetricValues\Metric_GetLatest.sql" />
     <Build Include="StoredProcedures\Telemetry\MetricValues\Metric_PurgeExpired.sql" />
+    <Build Include="StoredProcedures\Telemetry\MetricTrends\Metric_AggregateHourly.sql" />
+    <Build Include="StoredProcedures\Telemetry\MetricTrends\MetricTrend_GetHistory.sql" />
+    <Build Include="StoredProcedures\Telemetry\MetricTrends\MetricTrend_PurgeExpired.sql" />
+    <Build Include="StoredProcedures\Telemetry\TriggerStates\TriggerState_Upsert.sql" />
+    <Build Include="StoredProcedures\Telemetry\TriggerStates\TriggerState_GetByTriggerId.sql" />
+    <Build Include="StoredProcedures\Events\MonitoringEvents\Event_GetById.sql" />
+    <Build Include="StoredProcedures\Events\MonitoringEvents\Event_GetHistory.sql" />
+    <Build Include="StoredProcedures\Events\MonitoringEvents\Event_GetByTriggerId.sql" />
+    <Build Include="StoredProcedures\Events\Problems\Problem_Open.sql" />
+    <Build Include="StoredProcedures\Events\Problems\Problem_Resolve.sql" />
+    <Build Include="StoredProcedures\Events\Problems\Problem_GetById.sql" />
+    <Build Include="StoredProcedures\Events\Problems\Problem_GetActive.sql" />
+    <Build Include="StoredProcedures\Events\Problems\Problem_GetHistory.sql" />
+    <Build Include="StoredProcedures\Events\Problems\Problem_Acknowledge.sql" />
+    <Build Include="StoredProcedures\Security\Users\User_Create.sql" />
+    <Build Include="StoredProcedures\Security\Users\User_GetById.sql" />
+    <Build Include="StoredProcedures\Security\Users\User_GetByUsername.sql" />
+    <Build Include="StoredProcedures\Security\Users\User_GetByEmail.sql" />
+    <Build Include="StoredProcedures\Security\Users\User_GetAll.sql" />
+    <Build Include="StoredProcedures\Security\Users\User_GetForAuthentication.sql" />
+    <Build Include="StoredProcedures\Security\Users\User_Update.sql" />
+    <Build Include="StoredProcedures\Security\Users\User_UpdatePassword.sql" />
+    <Build Include="StoredProcedures\Security\Users\User_Enable.sql" />
+    <Build Include="StoredProcedures\Security\Users\User_Disable.sql" />
+    <Build Include="StoredProcedures\Security\Users\User_RegisterSuccessfulLogin.sql" />
+    <Build Include="StoredProcedures\Security\Users\User_RegisterFailedLogin.sql" />
+    <Build Include="StoredProcedures\Security\Users\User_Unlock.sql" />
   </ItemGroup>
 </Project>
