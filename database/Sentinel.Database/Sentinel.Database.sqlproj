@@ -226,5 +226,36 @@
     <Build Include="StoredProcedures\Security\Users\User_RegisterSuccessfulLogin.sql" />
     <Build Include="StoredProcedures\Security\Users\User_RegisterFailedLogin.sql" />
     <Build Include="StoredProcedures\Security\Users\User_Unlock.sql" />
+    <Build Include="StoredProcedures\Security\Roles\Role_Create.sql" />
+    <Build Include="StoredProcedures\Security\Roles\Role_GetById.sql" />
+    <Build Include="StoredProcedures\Security\Roles\Role_GetByName.sql" />
+    <Build Include="StoredProcedures\Security\Roles\Role_GetAll.sql" />
+    <Build Include="StoredProcedures\Security\Roles\Role_Update.sql" />
+    <Build Include="StoredProcedures\Security\Roles\Role_Enable.sql" />
+    <Build Include="StoredProcedures\Security\Roles\Role_Disable.sql" />
+    <Build Include="StoredProcedures\Security\Permissions\Permission_GetById.sql" />
+    <Build Include="StoredProcedures\Security\Permissions\Permission_GetByCode.sql" />
+    <Build Include="StoredProcedures\Security\Permissions\Permission_GetAll.sql" />
+    <Build Include="StoredProcedures\Security\Permissions\Permission_GetModules.sql" />
+    <Build Include="StoredProcedures\Security\UserRoles\UserRole_Add.sql" />
+    <Build Include="StoredProcedures\Security\UserRoles\UserRole_Remove.sql" />
+    <Build Include="StoredProcedures\Security\UserRoles\UserRole_GetByUserId.sql" />
+    <Build Include="StoredProcedures\Security\UserRoles\UserRole_GetByRoleId.sql" />
+    <Build Include="StoredProcedures\Security\UserRoles\UserRole_GetEffectivePermissions.sql" />
+    <Build Include="StoredProcedures\Security\UserRoles\UserRole_HasPermission.sql" />
+    <Build Include="StoredProcedures\Security\RolePermissions\RolePermission_Add.sql" />
+    <Build Include="StoredProcedures\Security\RolePermissions\RolePermission_Remove.sql" />
+    <Build Include="StoredProcedures\Security\RolePermissions\RolePermission_GetByRoleId.sql" />
+    <Build Include="StoredProcedures\Security\RolePermissions\RolePermission_GetByPermissionId.sql" />
+    <Build Include="StoredProcedures\Security\RolePermissions\RolePermission_Exists.sql" />
+    <Build Include="StoredProcedures\Security\Credentials\Credential_Create.sql" />
+    <Build Include="StoredProcedures\Security\Credentials\Credential_GetById.sql" />
+    <Build Include="StoredProcedures\Security\Credentials\Credential_GetByName.sql" />
+    <Build Include="StoredProcedures\Security\Credentials\Credential_GetAll.sql" />
+    <Build Include="StoredProcedures\Security\Credentials\Credential_GetEncryptedPayload.sql" />
+    <Build Include="StoredProcedures\Security\Credentials\Credential_Update.sql" />
+    <Build Include="StoredProcedures\Security\Credentials\Credential_UpdatePayload.sql" />
+    <Build Include="StoredProcedures\Security\Credentials\Credential_Enable.sql" />
+    <Build Include="StoredProcedures\Security\Credentials\Credential_Disable.sql" />
   </ItemGroup>
 </Project>
