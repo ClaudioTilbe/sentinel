@@ -117,6 +117,12 @@
     <Folder Include="StoredProcedures\Discovery\DiscoveryChecks" />
     <Folder Include="StoredProcedures\Discovery\DiscoveredHosts" />
     <Folder Include="StoredProcedures\Discovery\DiscoveredServices" />
+    <Folder Include="StoredProcedures\Notifications\MediaTypes" />
+    <Folder Include="StoredProcedures\Notifications\UserMedia" />
+    <Folder Include="StoredProcedures\Notifications\Actions" />
+    <Folder Include="StoredProcedures\Notifications\ActionConditions" />
+    <Folder Include="StoredProcedures\Notifications\ActionOperations" />
+    <Folder Include="StoredProcedures\Notifications\Alerts" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="Schemas\monitoring.sql" />
@@ -361,5 +367,37 @@
     <Build Include="StoredProcedures\Discovery\DiscoveredHosts\DiscoveredHost_Link.sql" />
     <Build Include="StoredProcedures\Discovery\DiscoveredHosts\DiscoveredHost_Unlink.sql" />
     <Build Include="StoredProcedures\Discovery\DiscoveredHosts\DiscoveredHost_Delete.sql" />
+    <Build Include="StoredProcedures\Discovery\DiscoveredServices\DiscoveredService_Upsert.sql" />
+    <Build Include="StoredProcedures\Discovery\DiscoveredServices\DiscoveredService_GetById.sql" />
+    <Build Include="StoredProcedures\Discovery\DiscoveredServices\DiscoveredService_GetByHostId.sql" />
+    <Build Include="StoredProcedures\Discovery\DiscoveredServices\DiscoveredService_GetByCheckId.sql" />
+    <Build Include="StoredProcedures\Discovery\DiscoveredServices\DiscoveredService_GetByRuleId.sql" />
+    <Build Include="StoredProcedures\Discovery\DiscoveredServices\DiscoveredService_GetByHostAndCheck.sql" />
+    <Build Include="StoredProcedures\Discovery\DiscoveredServices\DiscoveredService_Delete.sql" />
+    <Build Include="StoredProcedures\Notifications\MediaTypes\MediaType_Create.sql" />
+    <Build Include="StoredProcedures\Notifications\MediaTypes\MediaType_GetById.sql" />
+    <Build Include="StoredProcedures\Notifications\MediaTypes\MediaType_GetByName.sql" />
+    <Build Include="StoredProcedures\Notifications\MediaTypes\MediaType_GetAll.sql" />
+    <Build Include="StoredProcedures\Notifications\MediaTypes\MediaType_GetEnabled.sql" />
+    <Build Include="StoredProcedures\Notifications\MediaTypes\MediaType_Update.sql" />
+    <Build Include="StoredProcedures\Notifications\MediaTypes\MediaType_Enable.sql" />
+    <Build Include="StoredProcedures\Notifications\MediaTypes\MediaType_Disable.sql" />
+    <Build Include="StoredProcedures\Notifications\UserMedia\UserMedia_Create.sql" />
+    <Build Include="StoredProcedures\Notifications\UserMedia\UserMedia_GetById.sql" />
+    <Build Include="StoredProcedures\Notifications\UserMedia\UserMedia_GetByUserId.sql" />
+    <Build Include="StoredProcedures\Notifications\UserMedia\UserMedia_GetByMediaTypeId.sql" />
+    <Build Include="StoredProcedures\Notifications\UserMedia\UserMedia_GetEligible.sql" />
+    <Build Include="StoredProcedures\Notifications\UserMedia\UserMedia_Update.sql" />
+    <Build Include="StoredProcedures\Notifications\UserMedia\UserMedia_Enable.sql" />
+    <Build Include="StoredProcedures\Notifications\UserMedia\UserMedia_Disable.sql" />
+    <Build Include="StoredProcedures\Notifications\UserMedia\UserMedia_Delete.sql" />
+    <Build Include="StoredProcedures\Notifications\Actions\Action_Create.sql" />
+    <Build Include="StoredProcedures\Notifications\Actions\Action_GetById.sql" />
+    <Build Include="StoredProcedures\Notifications\Actions\Action_GetByName.sql" />
+    <Build Include="StoredProcedures\Notifications\Actions\Action_GetAll.sql" />
+    <Build Include="StoredProcedures\Notifications\Actions\Action_GetEnabled.sql" />
+    <Build Include="StoredProcedures\Notifications\Actions\Action_Update.sql" />
+    <Build Include="StoredProcedures\Notifications\Actions\Action_Enable.sql" />
+    <Build Include="StoredProcedures\Notifications\Actions\Action_Disable.sql" />
   </ItemGroup>
 </Project>
