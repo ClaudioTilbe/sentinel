@@ -123,6 +123,10 @@
     <Folder Include="StoredProcedures\Notifications\ActionConditions" />
     <Folder Include="StoredProcedures\Notifications\ActionOperations" />
     <Folder Include="StoredProcedures\Notifications\Alerts" />
+    <Folder Include="StoredProcedures\Topology\NetworkMaps" />
+    <Folder Include="StoredProcedures\Topology\NetworkInterfaces" />
+    <Folder Include="StoredProcedures\Topology\MapNodes" />
+    <Folder Include="StoredProcedures\Topology\MapLinks" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="Schemas\monitoring.sql" />
@@ -414,5 +418,27 @@
     <Build Include="StoredProcedures\Notifications\ActionOperations\ActionOperation_Enable.sql" />
     <Build Include="StoredProcedures\Notifications\ActionOperations\ActionOperation_Disable.sql" />
     <Build Include="StoredProcedures\Notifications\ActionOperations\ActionOperation_Delete.sql" />
+    <Build Include="StoredProcedures\Notifications\Alerts\Alert_Create.sql" />
+    <Build Include="StoredProcedures\Notifications\Alerts\Alert_GetById.sql" />
+    <Build Include="StoredProcedures\Notifications\Alerts\Alert_GetByEventId.sql" />
+    <Build Include="StoredProcedures\Notifications\Alerts\Alert_GetHistory.sql" />
+    <Build Include="StoredProcedures\Notifications\Alerts\Alert_ClaimPending.sql" />
+    <Build Include="StoredProcedures\Notifications\Alerts\Alert_RenewLock.sql" />
+    <Build Include="StoredProcedures\Notifications\Alerts\Alert_MarkSent.sql" />
+    <Build Include="StoredProcedures\Notifications\Alerts\Alert_MarkFailed.sql" />
+    <Build Include="StoredProcedures\Notifications\Alerts\Alert_RecoverExpired.sql" />
+    <Build Include="StoredProcedures\Notifications\Alerts\Alert_Cancel.sql" />
+    <Build Include="StoredProcedures\Notifications\Alerts\Alert_GetStatistics.sql" />
+    <Build Include="StoredProcedures\Notifications\Alerts\Alert_PurgeExpired.sql" />
+    <Build Include="StoredProcedures\Topology\NetworkMaps\NetworkMap_Create.sql" />
+    <Build Include="StoredProcedures\Topology\NetworkMaps\NetworkMap_GetById.sql" />
+    <Build Include="StoredProcedures\Topology\NetworkMaps\NetworkMap_GetByName.sql" />
+    <Build Include="StoredProcedures\Topology\NetworkMaps\NetworkMap_GetAll.sql" />
+    <Build Include="StoredProcedures\Topology\NetworkMaps\NetworkMap_GetEnabled.sql" />
+    <Build Include="StoredProcedures\Topology\NetworkMaps\NetworkMap_Update.sql" />
+    <Build Include="StoredProcedures\Topology\NetworkMaps\NetworkMap_Enable.sql" />
+    <Build Include="StoredProcedures\Topology\NetworkMaps\NetworkMap_Disable.sql" />
+    <Build Include="StoredProcedures\Topology\NetworkMaps\NetworkMap_Touch.sql" />
+    <Build Include="StoredProcedures\Topology\NetworkMaps\NetworkMap_Delete.sql" />
   </ItemGroup>
 </Project>
