@@ -399,5 +399,20 @@
     <Build Include="StoredProcedures\Notifications\Actions\Action_Update.sql" />
     <Build Include="StoredProcedures\Notifications\Actions\Action_Enable.sql" />
     <Build Include="StoredProcedures\Notifications\Actions\Action_Disable.sql" />
+    <Build Include="StoredProcedures\Notifications\ActionConditions\ActionCondition_Validate.sql" />
+    <Build Include="StoredProcedures\Notifications\ActionConditions\ActionCondition_Create.sql" />
+    <Build Include="StoredProcedures\Notifications\ActionConditions\ActionCondition_GetById.sql" />
+    <Build Include="StoredProcedures\Notifications\ActionConditions\ActionCondition_GetByActionId.sql" />
+    <Build Include="StoredProcedures\Notifications\ActionConditions\ActionCondition_Update.sql" />
+    <Build Include="StoredProcedures\Notifications\ActionConditions\ActionCondition_Delete.sql" />
+    <Build Include="StoredProcedures\Notifications\ActionOperations\ActionOperation_Validate.sql" />
+    <Build Include="StoredProcedures\Notifications\ActionOperations\ActionOperation_Create.sql" />
+    <Build Include="StoredProcedures\Notifications\ActionOperations\ActionOperation_GetById.sql" />
+    <Build Include="StoredProcedures\Notifications\ActionOperations\ActionOperation_GetByActionId.sql" />
+    <Build Include="StoredProcedures\Notifications\ActionOperations\ActionOperation_GetEnabled.sql" />
+    <Build Include="StoredProcedures\Notifications\ActionOperations\ActionOperation_Update.sql" />
+    <Build Include="StoredProcedures\Notifications\ActionOperations\ActionOperation_Enable.sql" />
+    <Build Include="StoredProcedures\Notifications\ActionOperations\ActionOperation_Disable.sql" />
+    <Build Include="StoredProcedures\Notifications\ActionOperations\ActionOperation_Delete.sql" />
   </ItemGroup>
 </Project>
