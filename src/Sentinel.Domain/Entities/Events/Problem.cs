@@ -1,6 +1,6 @@
-﻿using Sentinel.Domain.Enums;
+﻿using Sentinel.Domain.Enums.Monitoring;
 
-namespace Sentinel.Domain.Entities;
+namespace Sentinel.Domain.Entities.Events;
 
 public class Problem
 {

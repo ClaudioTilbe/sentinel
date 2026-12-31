@@ -1,6 +1,6 @@
-﻿using Sentinel.Domain.Enums;
+﻿using Sentinel.Domain.Enums.Telemetry;
 
-namespace Sentinel.Domain.Entities;
+namespace Sentinel.Domain.Entities.Telemetry;
 
 public class TriggerState
 {

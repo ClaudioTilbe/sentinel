@@ -1,6 +1,6 @@
-﻿using Sentinel.Domain.Enums;
+﻿using Sentinel.Domain.Enums.Events;
 
-namespace Sentinel.Domain.Entities;
+namespace Sentinel.Domain.Entities.Events;
 
 public class MonitoringEvent
 {
@@ -12,5 +12,5 @@ public class MonitoringEvent
 
     public DateTime OccurredAtUtc { get; set; }
 
-    public required string Message { get; set; }
+    public string Message { get; set; } = string.Empty;
 }
