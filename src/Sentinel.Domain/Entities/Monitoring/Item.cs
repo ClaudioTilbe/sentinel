@@ -1,6 +1,6 @@
-﻿using Sentinel.Domain.Enums;
+﻿using Sentinel.Domain.Enums.Monitoring;
 
-namespace Sentinel.Domain.Entities;
+namespace Sentinel.Domain.Entities.Monitoring;
 
 public class Item
 {
@@ -10,9 +10,13 @@ public class Item
 
     public long? HostInterfaceId { get; set; }
 
-    public required string Name { get; set; }
+    public long? TemplateId { get; set; }
 
-    public required string Key { get; set; }
+    public long? TemplateItemId { get; set; }
+
+    public string Name { get; set; } = string.Empty;
+
+    public string Key { get; set; } = string.Empty;
 
     public ItemType ItemType { get; set; }
 

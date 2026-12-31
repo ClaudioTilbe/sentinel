@@ -1,6 +1,6 @@
-﻿using Sentinel.Domain.Enums;
+﻿using Sentinel.Domain.Enums.Monitoring;
 
-namespace Sentinel.Domain.Entities;
+namespace Sentinel.Domain.Entities.Monitoring;
 
 public class HostInterface
 {
@@ -8,7 +8,9 @@ public class HostInterface
 
     public long HostId { get; set; }
 
-    public required string Address { get; set; }
+    public long? CredentialId { get; set; }
+
+    public string Address { get; set; } = string.Empty;
 
     public int? Port { get; set; }
 

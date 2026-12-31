@@ -1,12 +1,18 @@
-﻿using Sentinel.Domain.Enums;
+﻿using Sentinel.Domain.Enums.Monitoring;
 
-namespace Sentinel.Domain.Entities;
+namespace Sentinel.Domain.Entities.Monitoring;
 
 public class Trigger
 {
     public long Id { get; set; }
 
-    public required string Name { get; set; }
+    public long? HostId { get; set; }
+
+    public long? TemplateId { get; set; }
+
+    public long? TemplateTriggerId { get; set; }
+
+    public string Name { get; set; } = string.Empty;
 
     public TriggerSeverity Severity { get; set; }
 
@@ -20,5 +26,5 @@ public class Trigger
 
     public int? EvaluationWindowSeconds { get; set; }
 
-    public bool IsEnabled { get; set; } = true;
+    public bool IsEnabled { get; set; } = false;
 }

@@ -1,4 +1,4 @@
-﻿namespace Sentinel.Domain.Entities;
+﻿namespace Sentinel.Domain.Entities.Monitoring;
 
 public class HostGroupMember
 {
