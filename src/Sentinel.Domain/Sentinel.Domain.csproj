@@ -7,15 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Entities\Distributed\" />
-    <Folder Include="Entities\Discovery\" />
-    <Folder Include="Entities\Topology\" />
-    <Folder Include="Entities\Notifications\" />
-    <Folder Include="Entities\Templates\" />
-    <Folder Include="Enums\Distributed\" />
-    <Folder Include="Enums\Discovery\" />
-    <Folder Include="Enums\Topology\" />
-    <Folder Include="Enums\Notifications\" />
     <Folder Include="Exceptions\" />
     <Folder Include="ValueObjects\" />
   </ItemGroup>
